@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boston Family Trip · June 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --navy: #1A2744;
+    --navy-light: #243256;
+    --rust: #C0532A;
+    --rust-light: #E8734A;
+    --gold: #D4A843;
+    --sage: #6B8C6E;
+    --muted: #8A8070;
+    --border: rgba(26,39,68,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(192,83,42,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(212,168,67,0.12) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rust-light);
+  }
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    opacity: 0.75;
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(245,240,232,0.9);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 14px 22px;
+    background: none;
+    border: none;
+    color: rgba(245,240,232,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--cream); }
+  .nav-btn.active {
+    color: var(--cream);
+    border-bottom-color: var(--rust-light);
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── TAB PANELS ── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── SECTION HEADING ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title span {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 5px;
+    font-weight: 500;
+  }
+
+  /* ── DAY CARDS ── */
+  .day-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .day-card:hover { box-shadow: 0 4px 24px rgba(26,39,68,0.08); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-badge {
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 10px;
+    padding: 6px 12px;
+    text-align: center;
+    min-width: 60px;
+    flex-shrink: 0;
+  }
+  .day-badge .month { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+  .day-badge .date-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1; }
+  .day-badge .weekday { font-size: 9px; letter-spacing: 0.1em; opacity: 0.7; text-transform: uppercase; }
+
+  .day-header-text { flex: 1; }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--navy);
+  }
+  .day-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  .day-toggle {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .day-card.open .day-toggle { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 0;
+  }
+  .day-card.open .day-body { display: block; }
+
+  /* ── TIMELINE ── */
+  .timeline { padding: 8px 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 0;
+  }
+  .tl-time {
+    padding: 14px 0 14px 22px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding-top: 16px;
+  }
+  .tl-right {
+    padding: 14px 22px 14px 16px;
+    border-left: 1px solid var(--border);
+    position: relative;
+  }
+  .tl-right::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 20px;
+    width: 8px;
+    height: 8px;
+    background: var(--cream);
+    border: 2px solid var(--rust);
+    border-radius: 50%;
+  }
+  .tl-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .tl-note {
+    font-size: 13px;
+    color: #5A5248;
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+  .tag-teal { background: #E0F0EC; color: #2A6B57; }
+  .tag-gold { background: #F5EDD8; color: #7A5A1A; }
+  .tag-navy { background: #E5E9F2; color: #1A2744; }
+
+  /* ── FOOD PAGE ── */
+  .food-section-heading {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    margin: 2rem 0 1rem;
+  }
+  .food-section-heading:first-child { margin-top: 0; }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 0.5rem;
+  }
+  .food-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: box-shadow 0.2s;
+  }
+  .food-card:hover { box-shadow: 0 3px 18px rgba(26,39,68,0.07); }
+  .food-name { font-weight: 500; font-size: 15px; color: var(--navy); margin-bottom: 3px; }
+  .food-meta { font-size: 12px; color: var(--muted); font-weight: 300; margin-bottom: 8px; }
+  .food-desc { font-size: 13px; color: #5A5248; line-height: 1.5; font-weight: 300; }
+  .food-highlight {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--navy);
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  /* ── TIPS PAGE ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .tip-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .tip-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .tip-title {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .tip-text {
+    font-size: 13px;
+    color: #5A5248;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .tip-card.highlight {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .tip-card.highlight .tip-title,
+  .tip-card.highlight .tip-text { color: var(--cream); }
+  .tip-card.highlight .tip-text { opacity: 0.8; }
+
+  /* ── BOOKING TABLE ── */
+  .book-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 1.5rem;
+  }
+  .book-table th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .book-table td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--border);
+    color: #3A3228;
+    vertical-align: top;
+  }
+  .book-table tr:last-child td { border-bottom: none; }
+  .book-table .place { font-weight: 500; color: var(--navy); }
+  .book-table .urgency {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .urgency-high { background: #FDECEA; color: #9B2D2D; }
+  .urgency-med { background: #FEF4E0; color: #7A5A1A; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .content { padding: 1.75rem 1rem 3rem; }
+    .tl-time { padding-left: 14px; }
+    .tl-right { padding: 12px 14px 12px 14px; }
+    .food-grid, .tips-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Family Getaway &nbsp;·&nbsp; June 13–20, 2026</div>
+  <h1>A Week in <em>Boston</em></h1>
+  <p class="hero-sub">Base: Wren Terrace, Quincy, MA &nbsp;·&nbsp; 2 adults · 2 toddlers · grandparents · 1 friend</p>
+  <div class="hero-pills">
+    <span class="pill">🚗 ~4.5 hrs from NJ</span>
+    <span class="pill">7 nights</span>
+    <span class="pill">5 toddler-friendly spots</span>
+    <span class="pill">3 Indian restaurants nearby</span>
+    <span class="pill">No ice cream museums</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showTab('days', this)">Day by Day</button>
+    <button class="nav-btn" onclick="showTab('food', this)">Food & Dining</button>
+    <button class="nav-btn" onclick="showTab('tips', this)">Tips & Logistics</button>
+    <button class="nav-btn" onclick="showTab('book', this)">Book Ahead</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- DAYS TAB -->
+  <div class="panel active" id="tab-days">
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">Nights</div></div>
+      <div class="stat-card"><div class="stat-num">~7</div><div class="stat-label">Travelers</div></div>
+      <div class="stat-card"><div class="stat-num">4.5h</div><div class="stat-label">Drive from NJ</div></div>
+      <div class="stat-card"><div class="stat-num">10 min</div><div class="stat-label">To Wollaston Beach</div></div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-card open">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge">
+          <div class="month">Jun</div>
+          <div class="date-num">13</div>
+          <div class="weekday">Fri</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">Drive Day — Arrive & Settle</div>
+          <div class="day-subtitle">NJ → Quincy via I-95 N</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">~2 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Depart NJ after kids' lunch</div>
+              <div class="tl-note">MDX loaded and ready. Pack snacks, tablet, travel pillow. Stop at Fairfield/Milford plaza if needed. Expect ~4.5 hrs.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~6:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Arrive Wren Terrace, Quincy</div>
+              <div class="tl-note">Unpack, set up kids' room first. Let grandparents and friend settle in. Quick grocery run if needed — Punjab Cafe doubles as an Indian grocery store.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~7:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Dinner: Order in from Mirchi Nation or Punjab Cafe</div>
+              <div class="tl-note">No one wants to cook on arrival night. Both deliver. Mirchi Nation's biryani and gulab jamun are the move.</div>
+              <div class="tags"><span class="tag tag-teal">Delivery</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge">
+          <div class="month">Jun</div>
+          <div class="date-num">14</div>
+          <div class="weekday">Sat</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">New England Aquarium + Public Garden</div>
+          <div class="day-subtitle">Downtown Boston · Uber in</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">9 AM</div>
+            <div class="tl-right">
+              <div class="tl-name">New England Aquarium</div>
+              <div class="tl-note">Book timed tickets online in advance. Giant ocean tank, penguins, touch tank with sting rays and sand sharks — total toddler paradise. Plan 2.5 hrs. Stroller-friendly throughout.</div>
+              <div class="tags"><span class="tag tag-teal">Toddler Hit</span><span class="tag tag-navy">Pre-book</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Lunch at Faneuil Hall Marketplace</div>
+              <div class="tl-note">15-min walk. Enormous food hall — clam chowder, lobster rolls, and plenty of non-seafood options. Street performers keep toddlers entertained.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Boston Public Garden</div>
+              <div class="tl-note">Swan Boats run June–September. Kids lose their minds over the ducks. Huge open lawn — grandparents can sit while toddlers run. Make Way for Ducklings statues are a must-photograph.</div>
+              <div class="tags"><span class="tag tag-teal">Toddler Hit</span><span class="tag tag-gold">Grandparent Approved</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">5:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Head back to Quincy</div>
+              <div class="tl-note">~30-min Uber back. Dinner at Bay Pointe Waterfront (book ahead for waterfront table) or order in from Tiranga for Indian street food.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge">
+          <div class="month">Jun</div>
+          <div class="date-num">15</div>
+          <div class="weekday">Sun</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">Museum of Science — Full Day</div>
+          <div class="day-subtitle">Charles River · Uber in</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">9 AM</div>
+            <div class="tl-right">
+              <div class="tl-name">Museum of Science, Boston</div>
+              <div class="tl-note">One of the best in the country. Plan a full day — lightning show, engineering room, AI room, hands-on everything. Everyone wins here. Pre-book IMAX if interested (sells out in June).</div>
+              <div class="tags"><span class="tag tag-teal">Toddler Hit</span><span class="tag tag-gold">Grandparent Approved</span><span class="tag tag-navy">Pre-book IMAX</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">1 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Lunch at museum café or riverside picnic</div>
+              <div class="tl-note">Picnic areas right along the Charles River outside the museum. Beautiful June day by the water — pack a lunch and eat outside.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Charles River Esplanade walk</div>
+              <div class="tl-note">Right next to MoS. Flat paved path along the river, fully stroller-friendly. Toddlers throw rocks, grandparents stroll. Boston in June by the water is hard to beat.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">6 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Dinner: The Clam Box (Quincy)</div>
+              <div class="tl-note">Casual walk-up seafood across from Wollaston Beach. Whole belly clams, fresh chowder, fried shrimp. Super family-friendly — perfect for winding down the day.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge">
+          <div class="month">Jun</div>
+          <div class="date-num">16</div>
+          <div class="weekday">Mon</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">Cambridge — Harvard & MIT</div>
+          <div class="day-subtitle">Campus walk · Uber or drive</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">10 AM</div>
+            <div class="tl-right">
+              <div class="tl-name">Harvard campus walk</div>
+              <div class="tl-note">Free to explore. Touch the John Harvard statue (good luck!). Harvard Yard has huge open lawns — toddlers roam while adults soak it in. Optional: book The Harvard Tour (~$30/adult) for a student-guided experience — highly rated.</div>
+              <div class="tags"><span class="tag tag-gold">Grandparent Approved</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Lunch in Harvard Square</div>
+              <div class="tl-note">Mr. Bartley's Burgers (Boston classic), Pinocchio's Pizza (toddlers), or Saloniki Greek for fresh-ish options. The Square has something for everyone.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">MIT campus + Infinite Corridor</div>
+              <div class="tl-note">15-min drive. The dome, Stata Center architecture, Charles River side. MIT Welcome Center open weekdays. Free outdoor walk anytime. Grab merch at the MIT Coop.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">4:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Magazine Beach Park, Cambridge</div>
+              <div class="tl-note">Toddlers play by the Charles while grandparents rest. Easy picnic spot, flat and open, right on the water.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">7 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Dinner: Tiranga (Quincy)</div>
+              <div class="tl-note">Indian street food evening — pani puri, dosa, wada pav, falooda. Open until midnight. Great vibe for a casual group night in.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge">
+          <div class="month">Jun</div>
+          <div class="date-num">17</div>
+          <div class="weekday">Tue</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">Wollaston Beach + World's End</div>
+          <div class="day-subtitle">Beach & coastal reserve · Drive</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">9:30 AM</div>
+            <div class="tl-right">
+              <div class="tl-name">Wollaston Beach, Quincy</div>
+              <div class="tl-note">10 minutes from Wren Terrace. Free parking for miles along the seawall. Lifeguards in season. Kids dig in sand, grandparents walk the strip. Clam Box is right across the street.</div>
+              <div class="tags"><span class="tag tag-teal">Toddler Hit</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Lunch: The Clam Box</div>
+              <div class="tl-note">Walk-up seafood across from the beach. Fried clams, chowder, lobster rolls. Casual and fast — perfect for sandy hands.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">World's End, Hingham</div>
+              <div class="tl-note">20-min drive south. Stunning coastal reserve with Boston skyline views. Flat-ish gravel paths — manageable with strollers but some inclines. Pre-book parking on Trustees app ($10/vehicle).</div>
+              <div class="tags"><span class="tag tag-gold">Grandparent Approved</span><span class="tag tag-navy">Pre-book Parking</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">5:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Dinner: Bay Pointe Waterfront</div>
+              <div class="tl-note">Book ahead — waterfront seafood spot with views. Blue crab ravioli, seafood platters, live music on weekends. Great group dinner energy.</div>
+              <div class="tags"><span class="tag tag-navy">Book Ahead</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge">
+          <div class="month">Jun</div>
+          <div class="date-num">18</div>
+          <div class="weekday">Wed</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">Franklin Park Zoo + Children's Museum</div>
+          <div class="day-subtitle">All-toddler day · Drive</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">9 AM</div>
+            <div class="tl-right">
+              <div class="tl-name">Franklin Park Zoo</div>
+              <div class="tl-note">Gorilla Tropical Forest is the highlight. Giraffes, kangaroos, farm animals, butterfly garden. Plan 3 hrs. Stroller-friendly paths. Toddlers will be absolutely done after this.</div>
+              <div class="tags"><span class="tag tag-teal">Toddler Hit</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Picnic in Franklin Park</div>
+              <div class="tl-note">Big open park surrounding the zoo. Pack lunch or grab from nearby. Post-zoo run-around while kids burn the last of their energy.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Boston Children's Museum (if toddlers still have juice)</div>
+              <div class="tl-note">3-story climbing structure, art projects, bubble making, LEGO room, water play. Rated 4.7 stars. Note: closed Tuesdays — Wednesday works perfectly here.</div>
+              <div class="tags"><span class="tag tag-teal">Toddler Hit</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">6 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Dinner: Assembly Quincy or Fox and Hound</div>
+              <div class="tl-note">Assembly is spacious American bar/restaurant — good for a big group. Fox and Hound is cozier with a fireplace, great for a mellow group dinner (Tue–Sun, eve only).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 7 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge">
+          <div class="month">Jun</div>
+          <div class="date-num">19</div>
+          <div class="weekday">Thu</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">Adams Historic Park + Quincy Local Day</div>
+          <div class="day-subtitle">Right in your backyard</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">10 AM</div>
+            <div class="tl-right">
+              <div class="tl-name">Adams National Historical Park</div>
+              <div class="tl-note">Right in Quincy — trolley tours of presidential birthplaces and Peace Field mansion. Grandparents will absolutely love this. Ranger-led, no reservation needed. Open Wed–Sun. Arrive by 9:30 AM to snag tours.</div>
+              <div class="tags"><span class="tag tag-gold">Grandparent Approved</span></div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">1 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Lunch: Mirchi Nation</div>
+              <div class="tl-note">Finally a proper sit-down Indian meal. Weekend buffet here has been called the best Indian food in the Boston area. Dine-in experience is lovely too.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">3 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Wollaston Beach or Mound Street Beach</div>
+              <div class="tl-note">Low-key afternoon. Let grandparents rest. Let the toddlers burn the last of their energy on the sand before the final night.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">6:30 PM</div>
+            <div class="tl-right">
+              <div class="tl-name">Final group dinner: Off the Hook Bar & Grill</div>
+              <div class="tl-note">Highly-rated local spot with nautical vibe. Steak tips, hot butter lobster roll, clam chowder. Casual but elevated. The right place to toast the trip.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 8 -->
+    <div class="day-card" style="border-left: 3px solid var(--rust);">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-badge" style="background: var(--rust);">
+          <div class="month">Jun</div>
+          <div class="date-num">20</div>
+          <div class="weekday">Fri</div>
+        </div>
+        <div class="day-header-text">
+          <div class="day-title">Pack Up & Drive Home</div>
+          <div class="day-subtitle">Jun 20 post-lunch · or Jun 21 post-breakfast</div>
+        </div>
+        <div class="day-toggle">▾</div>
+      </div>
+      <div class="day-body">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">Option A</div>
+            <div class="tl-right">
+              <div class="tl-name">Jun 20: Post-lunch departure (~1 PM)</div>
+              <div class="tl-note">Quick Wollaston morning walk, pack up, grab a last Dunkin' (it's Boston), hit I-95 S. Arrive NJ around 5:30–6 PM.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Option B</div>
+            <div class="tl-right">
+              <div class="tl-name">Jun 21: Post-breakfast departure (~9 AM)</div>
+              <div class="tl-note">More leisurely final morning. Pack at ease, depart before traffic builds. Arrive NJ around 1:30 PM. Give the toddlers a full morning to run around.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-days -->
+
+  <!-- FOOD TAB -->
+  <div class="panel" id="tab-food">
+    <div class="section-title">Food & <span>Dining</span></div>
+
+    <div class="food-section-heading">Indian / Order-in — Your Quincy Backyard</div>
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="food-name">Mirchi Nation</div>
+        <div class="food-meta">13 Scammell St, Quincy · 4.7 ★ · Tue–Sun</div>
+        <div class="food-desc">North + South Indian, authentic spice levels. Weekend buffet called the best Indian food in the Boston area. Warm, elevated desi décor.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Try: podi idli, mandi platter, biryani, gulab jamun</div>
+        <span class="food-highlight">Best Indian in Boston Area</span>
+      </div>
+      <div class="food-card">
+        <div class="food-name">Punjab Cafe</div>
+        <div class="food-meta">653 Southern Artery, Quincy · 4.5 ★ · Daily</div>
+        <div class="food-desc">North + South Indian, also stocks Indian groceries. Great for a stock-up run on arrival day. Family-run, attentive service.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Try: garlic naan, kadhi pakora, samosas, chicken masala</div>
+        <span class="food-highlight">+ Grocery Store</span>
+      </div>
+      <div class="food-card">
+        <div class="food-name">Tiranga (by P&D)</div>
+        <div class="food-meta">17 Beale St, Quincy · 4.7 ★ · Eves, closed Tue</div>
+        <div class="food-desc">Indian street food and snacks in a beautifully decorated space. Open until midnight on weekdays. Great for a casual post-day group hangout.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Try: pani puri, dosa, wada pav, Indian paneer pizza, falooda, ginger chai</div>
+        <span class="food-highlight">Open Late</span>
+      </div>
+    </div>
+
+    <div class="food-section-heading">New England Seafood — Local Classics</div>
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="food-name">The Clam Box</div>
+        <div class="food-meta">789 Quincy Shore Dr · 4.3 ★ · Daily 11 AM–8 PM</div>
+        <div class="food-desc">Walk-up casual seafood right across from Wollaston Beach. Fast, fresh, great for sandy-handed families. New England staple.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Whole belly clams, chowder, fried shrimp, fresh-cut fries</div>
+      </div>
+      <div class="food-card">
+        <div class="food-name">Off the Hook Bar & Grill</div>
+        <div class="food-meta">1269 Sea St, Quincy · 4.6 ★ · Tue–Sun from 11:30 AM</div>
+        <div class="food-desc">Highly-rated local gem with nautical décor and outdoor seating. Elevated but casual — ideal for the group's final dinner.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Hot butter lobster roll, steak tips, lobster rangoons, clam chowder</div>
+        <span class="food-highlight">Final Dinner Pick</span>
+      </div>
+      <div class="food-card">
+        <div class="food-name">Bay Pointe Waterfront</div>
+        <div class="food-meta">64 Washington Ct, Quincy · 4.4 ★ · Tue–Sun from 11:30 AM</div>
+        <div class="food-desc">Secluded waterfront restaurant with stunning views. Live music on weekends. Book ahead for a patio table.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Blue crab ravioli, oysters, sautéed mussels, seafood platters</div>
+        <span class="food-highlight">Book Ahead</span>
+      </div>
+    </div>
+
+    <div class="food-section-heading">American / Casual — Good for the Group</div>
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="food-name">Assembly Quincy</div>
+        <div class="food-meta">425 Hancock St, Quincy · 4.4 ★ · Daily from 11 AM</div>
+        <div class="food-desc">Spacious American bar and grill. Great for a big table. Sports bar energy but family-friendly in the dining room. Weekend brunch too.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">BBQ chicken pizza, buffalo chicken mac, burgers, weekend brunch</div>
+      </div>
+      <div class="food-card">
+        <div class="food-name">Fox and Hound Tavern</div>
+        <div class="food-meta">123 Sea St, Quincy · 4.2 ★ · Tue–Sun (eves Tue–Thu)</div>
+        <div class="food-desc">Cozy fireplace tavern beloved by locals for big groups and special dinners. Generous portions, attentive service.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Butternut squash ravioli, fish and chips, chicken parm, kids mac n cheese</div>
+      </div>
+    </div>
+
+    <div class="food-section-heading">Boston Day-Trip Food Stops</div>
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="food-name">Faneuil Hall / Quincy Market</div>
+        <div class="food-meta">Downtown Boston · Daily from 10 AM</div>
+        <div class="food-desc">Massive historic food hall with global variety. Perfect when your group has wildly different cravings. Street performers make it an event for toddlers.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Clam chowder in bread bowls, lobster rolls, global vendors, bakeries</div>
+        <span class="food-highlight">Best for Mixed-Taste Groups</span>
+      </div>
+      <div class="food-card">
+        <div class="food-name">Chinatown: Fuchun Ju or Hei La Moon</div>
+        <div class="food-meta">Beach St, Boston · Both open daily from 10–11:30 AM</div>
+        <div class="food-desc">Fuchun Ju (4.5★) is Best Neighborhood Restaurant 2025. Hei La Moon (4.0★) does old-school dim sum trolleys — a fun Sunday brunch swap instead of Faneuil Hall.</div>
+        <div class="food-desc" style="margin-top:6px; font-style: italic;">Soup dumplings, dim sum, yin yang rice, fried dumplings</div>
+        <span class="food-highlight">Sunday Brunch Swap</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS TAB -->
+  <div class="panel" id="tab-tips">
+    <div class="section-title">Tips & <span>Logistics</span></div>
+
+    <div class="tips-grid">
+      <div class="tip-card highlight">
+        <span class="tip-icon">🚗</span>
+        <div class="tip-title">Car vs Uber</div>
+        <div class="tip-text">Keep the MDX for beach and park days — free parking at Wollaston, World's End, and most Quincy spots. Uber for Boston and Cambridge days (aquarium, MoS, Harvard). Downtown parking is expensive and stressful with toddlers.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">😴</span>
+        <div class="tip-title">Toddler Nap Windows</div>
+        <div class="tip-text">Build in a 1–2 PM return or in-car nap most days. June days are long — you can still do a late afternoon activity after naps. Don't front-load mornings too heavily.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🏛️</span>
+        <div class="tip-title">Children's Museum: Closed Tuesdays</div>
+        <div class="tip-text">BCM is closed on Tuesdays — that's June 17. Plan Franklin Park Zoo for Tuesday and BCM for Wednesday (June 18). They're both in Boston so this swap is easy.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🏠</span>
+        <div class="tip-title">Adams Park: Wed–Sun Only</div>
+        <div class="tip-text">Open Wednesday through Sunday only. Thursday June 19 works perfectly. Tours are first-come, same-day only — arrive before 10 AM to snag a spot.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🔬</span>
+        <div class="tip-title">MIT Welcome Center: Weekdays Only</div>
+        <div class="tip-text">MIT Welcome Center is open Mon–Fri only. Plan Cambridge for Monday June 16. Harvard Yard is always walkable any day of the week.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🌤️</span>
+        <div class="tip-title">June Boston Weather</div>
+        <div class="tip-text">Typically 65–80°F, beautiful and long days. Pack light layers for the aquarium (cold inside), sunscreen and hats for beach days, one light rain jacket per person just in case.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🛒</span>
+        <div class="tip-title">Grocery Run on Day 1</div>
+        <div class="tip-text">Punjab Cafe doubles as an Indian grocery. Stock up on snacks, drinks, and essentials for the house on arrival day so you're not scrambling on Day 2.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🍼</span>
+        <div class="tip-title">Stroller Intel</div>
+        <div class="tip-text">Public Garden (flat, perfect) · Museum of Science (elevator available) · Franklin Park Zoo (stroller-friendly) · World's End (gravel paths, some inclines — bring the heavy-duty stroller).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOK AHEAD TAB -->
+  <div class="panel" id="tab-book">
+    <div class="section-title">Book <span>Ahead</span></div>
+    <p style="font-size:14px; color: var(--muted); margin-bottom:1.5rem; font-weight:300;">These are the spots where you don't want to show up and discover it's sold out or full.</p>
+
+    <table class="book-table">
+      <thead>
+        <tr>
+          <th>What</th>
+          <th>Why Book Ahead</th>
+          <th>How</th>
+          <th>Urgency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="place">New England Aquarium</td>
+          <td>Timed tickets sell out in June, especially weekends. Busy and crowded without a slot.</td>
+          <td>neaq.org</td>
+          <td><span class="urgency urgency-high">Book Now</span></td>
+        </tr>
+        <tr>
+          <td class="place">Museum of Science — IMAX</td>
+          <td>IMAX shows sell out. General admission is fine walk-in but IMAX fills up.</td>
+          <td>mos.org</td>
+          <td><span class="urgency urgency-high">Book Now</span></td>
+        </tr>
+        <tr>
+          <td class="place">World's End Parking</td>
+          <td>Parking lot fills up on nice June days. $10/vehicle, reserve via Trustees app.</td>
+          <td>Trustees app</td>
+          <td><span class="urgency urgency-high">Book Now</span></td>
+        </tr>
+        <tr>
+          <td class="place">Bay Pointe Waterfront</td>
+          <td>Waterfront tables are popular. Group of 7 needs a reservation especially on weekends.</td>
+          <td>Call or OpenTable</td>
+          <td><span class="urgency urgency-med">Book Soon</span></td>
+        </tr>
+        <tr>
+          <td class="place">The Harvard Tour</td>
+          <td>Optional but recommended for grandparents. Student guides are excellent. Book to guarantee a slot.</td>
+          <td>harvardtour.com · ~$30/adult</td>
+          <td><span class="urgency urgency-med">Book Soon</span></td>
+        </tr>
+        <tr>
+          <td class="place">Boston Children's Museum</td>
+          <td>Can get crowded. Pre-purchase tickets online to skip the box office line. Closed Tuesdays.</td>
+          <td>bostonchildrensmuseum.org</td>
+          <td><span class="urgency urgency-med">Recommended</span></td>
+        </tr>
+        <tr>
+          <td class="place">Franklin Park Zoo</td>
+          <td>Worth buying tickets online to skip lines. Strollers need clear paths — earlier arrival helps.</td>
+          <td>zoonewengland.org</td>
+          <td><span class="urgency urgency-med">Recommended</span></td>
+        </tr>
+        <tr>
+          <td class="place">Adams National Historical Park</td>
+          <td>Tours are first-come, same-day only — no advance booking. Just arrive early (by 9:30 AM). Open Wed–Sun.</td>
+          <td>Just show up early</td>
+          <td><span class="urgency" style="background:#EEF3F8; color:#1A2744;">Walk-in</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /content -->
+
+<div class="footer">
+  Boston Family Trip · June 13–20, 2026 &nbsp;·&nbsp; Wren Terrace, Quincy MA
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleDay(header) {
+    const card = header.closest('.day-card');
+    card.classList.toggle('open');
+  }
+
+  // Open first day by default (already in HTML), close rest
+  document.querySelectorAll('.day-card').forEach((card, i) => {
+    if (i > 0) card.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
